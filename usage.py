@@ -77,7 +77,7 @@ def normalize_windows(rate_limits):
                 "util_pct": float(pct),
                 "resets_at_epoch": _to_epoch(win["resets_at"]),
             })
-        except (KeyError, TypeError, ValueError) as e:
+        except (KeyError, TypeError, ValueError, AttributeError) as e:
             log.warning("skipping malformed window %r: %s", name, e)
     return out
 

@@ -368,6 +368,15 @@ def run_once(state, config, token, chat_id):
         text = msg.get("text")
         if not text:
             continue
+        cmd = text.strip().split()[0].lower().split("@")[0]
+        if cmd == "/status" and not windows:
+            # On-demand: a manual /status forces a fresh API poll instead of
+            # nagging about the statusLine feed when no fresh data is cached.
+            try:
+                windows = fetch_usage_api(
+                    read_access_token(config.claude_credentials_path))
+            except (UsageError, AuthError, RateLimited) as e:
+                log.warning("on-demand /status poll failed: %s", e)
         reply = handle_command(text, windows, config.timezone)
         if reply:
             tg_send_message(token, chat_id, reply)
