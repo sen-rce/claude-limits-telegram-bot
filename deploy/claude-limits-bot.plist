@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  launchd user-agent template for macOS.
+
+  Replace __PROJECT_DIR__ with the absolute path to this repo, then install:
+
+    cp deploy/claude-limits-bot.plist ~/Library/LaunchAgents/com.claude-limits-bot.plist
+    # edit the file, replacing __PROJECT_DIR__
+    launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/com.claude-limits-bot.plist
+    launchctl print gui/$(id -u)/com.claude-limits-bot   # verify
+
+  Run in the gui/$UID domain (as above) so the daemon can reach the login
+  Keychain for the fallback token. If the Keychain is still unreachable, the
+  primary statusLine path keeps working without a token.
+-->
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>com.claude-limits-bot</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>/usr/bin/python3</string>
+    <string>__PROJECT_DIR__/bot.py</string>
+  </array>
+  <key>WorkingDirectory</key>
+  <string>__PROJECT_DIR__</string>
+  <key>KeepAlive</key>
+  <true/>
+  <key>RunAtLoad</key>
+  <true/>
+  <key>StandardOutPath</key>
+  <string>__PROJECT_DIR__/bot.log</string>
+  <key>StandardErrorPath</key>
+  <string>__PROJECT_DIR__/bot.log</string>
+</dict>
+</plist>

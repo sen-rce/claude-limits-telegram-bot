@@ -1,0 +1,28 @@
+# systemd user-service template for Linux.
+#
+# Replace __PROJECT_DIR__ with the absolute path to this repo, then install:
+#
+#   mkdir -p ~/.config/systemd/user
+#   cp deploy/claude-limits-bot.service ~/.config/systemd/user/
+#   # edit the file, replacing __PROJECT_DIR__
+#   systemctl --user daemon-reload
+#   systemctl --user enable --now claude-limits-bot
+#   systemctl --user status claude-limits-bot
+#
+# Run `loginctl enable-linger $USER` so it keeps running after you log out.
+
+[Unit]
+Description=Claude limits Telegram bot
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=__PROJECT_DIR__
+EnvironmentFile=__PROJECT_DIR__/.env
+ExecStart=/usr/bin/python3 __PROJECT_DIR__/bot.py
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=default.target

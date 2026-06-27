@@ -1,0 +1,10 @@
+# Secrets and runtime files — never commit
+.env
+bot_state.json
+usage_feed.json
+*.log
+
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
